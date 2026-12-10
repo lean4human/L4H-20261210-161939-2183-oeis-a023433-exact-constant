@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161939-2183-oeis-a023433-exact-constant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n=[z^n]A(z)$ be the generalized Catalan numbers of OEIS A023433, with $A(z)$ the unique real formal power series satisfying\n\n$$\nz^3A(z)^2-(1-z+z^3+z^4)A(z)+1=0.\n$$\n\nLet $d$ be the unique real root greater than $2$ of\n\n$$\nd^5-2d^4+d^3-d^2-2d-1=0.\n$$\n\nProve Le Duy Phuc’s conjecture that\n\n$$\n\\lim_{n\\to\\infty}\\frac{n^{3/2}\\,a_n}{d^n}=\\frac12\\sqrt{\\frac{d^4-2d^3+5d^2+d}{\\pi}}>0.\n$$",
+          "title": "Le Duy Phuc’s conjecture on the exact leading constant of OEIS A023433",
+          "value": "The exact prefactor determines the first-order asymptotic count for this generalized Catalan sequence on the scale $d^n/n^{3/2}$."
+        },
+        "zh": {
+          "statement": "记 $a_n=[z^n]A(z)$ 为 OEIS A023433 的广义卡特兰数，其中 $A(z)$ 是满足下式的唯一实系数形式幂级数。\n\n$$\nz^3A(z)^2-(1-z+z^3+z^4)A(z)+1=0.\n$$\n\n令 $d$ 为下列方程唯一大于 $2$ 的实根。\n\n$$\nd^5-2d^4+d^3-d^2-2d-1=0.\n$$\n\n证明 Le Duy Phuc 提出的猜想。\n\n$$\n\\lim_{n\\to\\infty}\\frac{n^{3/2}\\,a_n}{d^n}=\\frac12\\sqrt{\\frac{d^4-2d^3+5d^2+d}{\\pi}}>0.\n$$",
+          "title": "OEIS A023433 渐近首项常数的精确值猜想",
+          "value": "这一精确常数给出了该广义卡特兰数列在 $d^n/n^{3/2}$ 尺度上的渐近首项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Le Duy Phuc"
+        ],
+        "locator": "OEIS A023433, revision 31, FORMULA, third entry, dated 27 November 2026. The preceding entry gives the asymptotic scale and its growth polynomial. The sequence heading and OFFSET give the generating equation and starting index.",
+        "path": "README.md",
+        "prior_credit": "Vaclav Kotesovec recorded the asymptotic scale, growth equation and numerical prefactor in OEIS A023433 on 25 August 2014. Le Duy Phuc proposed the exact expression on 27 November 2026. Trureturing proves the full limit in the cited Lean theorem.",
+        "revision": "832bd86464d10b8dea12ad802aa8a70193a33014",
+        "sha256": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd"
+      },
+      "state": "preparing",
+      "target_digest": "3fbb06c2f391715033fc6702e7b591bf5a635cb3079bfa03ab1c3a902995109d"
+    }
+  }
 }
