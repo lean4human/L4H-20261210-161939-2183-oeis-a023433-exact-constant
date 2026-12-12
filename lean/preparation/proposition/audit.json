@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant coefficient of the equation imposes that the zeroth coefficient is one, in agreement with the first term of the OEIS entry.",
+      "clause": "generating-series",
+      "conclusion": "The first conjunct supplies a generating series and its uniqueness. The limit uses the coefficients of that series as the OEIS terms.",
+      "definitions": "The indeterminate in the series equation is the formal variable. The linear factor has constant term one, a negative linear term, and positive cubic and fourth-degree terms.",
+      "dependencies": "The first target conjunct uses the series predicate defined above it. The final conjunct then uses Mathlib coefficient extraction for that same series.",
+      "hypotheses": "The series has real coefficients and satisfies the generating equation shown in the OEIS heading. The rearrangement of the generating-function identity uses a formal unit with constant term one.",
+      "nonvacuity": "The target explicitly requires an existing series that satisfies the equation. The fixed theorem supplies both a named witness and its equation.",
+      "quantifiers": "There exists exactly one real formal power series satisfying the displayed equation. Each sequence term is the coefficient at its own natural index.",
+      "scope_and_credit": "The equation comes from the OEIS entry headed Generalized Catalan Numbers. The fourth formula records Ilya Gutkovskiy's equivalent generating-function identity. The exact constant was proposed by Le Duy Phuc.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint two is excluded by the strict inequality. That restriction selects the root whose decimal value in the source begins with two point zero four.",
+      "clause": "growth-root",
+      "conclusion": "The real root above two exists uniquely and is used as the base of exponential growth in the normalized limit.",
+      "definitions": "The growth polynomial has successive coefficients one, minus two, one, minus one, minus two and minus one, in descending order starting at degree five.",
+      "dependencies": "The growth-root predicate in the target unfolds to the same comparison and polynomial equation used by the fixed theorem.",
+      "hypotheses": "The root has to satisfy both the displayed degree-five equation and the strict real inequality that places it above two.",
+      "nonvacuity": "The second conjunct requires existence of a qualifying root as well as uniqueness. The fixed theorem supplies this conjunct outright.",
+      "quantifiers": "The target requires exactly one real root in the specified interval. The final implication takes every real parameter satisfying that same predicate.",
+      "scope_and_credit": "Vaclav Kotesovec recorded the growth equation and numerical root in the second formula entry dated 25 August 2014. Phuc used that root in the conjecture in the following entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is a legitimate coefficient index. Lean uses total real arithmetic at zero, and changing finitely many terms leaves an at-top limit unchanged.",
+      "clause": "index-domain",
+      "conclusion": "The limiting sequence follows the zero-based OEIS indexing in its coefficients and tends to the claimed constant as the natural index grows.",
+      "definitions": "The term at each index is computed by formal coefficient extraction. The normalization raises the real cast of the index to the real power three halves.",
+      "dependencies": "Mathlib supplies the natural index type, coefficient extraction, real powers, and the at-top filter used by the statement.",
+      "hypotheses": "The OEIS first offset is zero and the coefficient series lies over the real numbers. The growth-root restriction ensures that its natural powers are positive.",
+      "nonvacuity": "The natural indices are unbounded. Existence of the series and the root ensures that the normalized sequence in the limit is instantiated.",
+      "quantifiers": "The function is defined at each natural index starting at zero. Convergence is along the at-top filter of the natural numbers.",
+      "scope_and_credit": "The index convention is taken from the OEIS OFFSET field. Kotesovec supplied the asymptotic scale to which Phuc refers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive indices the asymptotic scale is positive because the growth root exceeds two. Strict positivity of the coefficient gives a valid asymptotic ratio, and the limit depends only on the tail.",
+      "clause": "exact-limit",
+      "conclusion": "The normalized sequence converges to exactly the proposed square-root coefficient, which is strictly positive. This is the normalized form of the source asymptotic equivalence with that coefficient.",
+      "definitions": "The coefficient is half the square root of the indicated polynomial in the growth root divided by pi. The normalized term is the sequence coefficient times the index to the power three halves, divided by the growth root to the index power.",
+      "dependencies": "The target's leading coefficient unfolds to the upstream quoted constant. After the series is identified with the unique upstream generating series, coefficient extraction unfolds to the upstream coefficient function.",
+      "hypotheses": "Only the generating equation and the selected growth-root condition enter the limit implication. The source's numerical agreement is evidence for the conjecture.",
+      "nonvacuity": "Both defining predicates have unique witnesses by the earlier conjuncts. The final conjunct also proves strict positivity of the actual limiting constant.",
+      "quantifiers": "Every real formal series and real growth parameter satisfying their respective predicates have the stated positivity and natural-index convergence.",
+      "scope_and_credit": "Le Duy Phuc proposed the closed form on 27 November 2026, after Vaclav Kotesovec's numerical asymptotic formula. The linked Trureturing theorem proves the exact limit and the accompanying uniqueness and positivity claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dfd5660ce2f94a22fb6fd706858cbfced29058785abfd9ce5e6a94fb6b6bfe64",
+  "repository": "lean4human/L4H-20261210-161939-2183-oeis-a023433-exact-constant",
+  "reviewer_operation": "site-review-vpmoody2sQS7MlMaefPE_59m-7KbI_zAWjJHNui13iI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete fixed OEIS entry contains one conjecture, the exact coefficient in the second formula entry's asymptotic equivalence. The manuscript incorporates the heading and fourth formula for the generating series, the first offset for the index set, and the second formula for the growth equation and scale. Its positive normalized limit expresses the complete asymptotic claim with the exact coefficient proposed in the third formula. The recurrence, sample terms, programs and cross-references supply context for that claim or describe neighboring sequences. The fixed Lean target covers every condition through its two existence and uniqueness conjuncts and its universal positivity and convergence conjunct.",
+  "source_digest": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd",
+  "target_id": "proposition"
+}

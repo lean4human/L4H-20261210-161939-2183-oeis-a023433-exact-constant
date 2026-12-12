@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_n=[z^n]A(z)$ be the generalized Catalan numbers of OEIS A023433, with $A(z)$ the unique real formal power series satisfying\n\n$$\nz^3A(z)^2-(1-z+z^3+z^4)A(z)+1=0.\n$$",
+      "id": "generating-series",
+      "lean_fragment": "(∃! A : PowerSeries ℝ, OeisA023433.IsGeneratingFunction A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d$ be the unique real root greater than $2$ of\n\n$$\nd^5-2d^4+d^3-d^2-2d-1=0.\n$$",
+      "id": "growth-root",
+      "lean_fragment": "(∃! d : ℝ, OeisA023433.IsGrowthRoot d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use real formal power series and the OEIS offset $0$. The limit is taken over $n\\in\\{0,1,2,\\ldots\\}$.",
+      "id": "index-domain",
+      "lean_fragment": "Tendsto (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ) * PowerSeries.coeff n A / d ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Le Duy Phuc’s conjecture that\n\n$$\n\\lim_{n\\to\\infty}\\frac{n^{3/2}\\,a_n}{d^n}=\\frac12\\sqrt{\\frac{d^4-2d^3+5d^2+d}{\\pi}}>0.\n$$",
+      "id": "exact-limit",
+      "lean_fragment": "  ∀ (A : PowerSeries ℝ) (d : ℝ),\n    OeisA023433.IsGeneratingFunction A → OeisA023433.IsGrowthRoot d →\n      0 < OeisA023433.LeadingCoefficient d ∧\n      Tendsto (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ) * PowerSeries.coeff n A / d ^ n)\n        atTop (𝓝 (OeisA023433.LeadingCoefficient d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-832bd86464d10b8dea12ad802aa8a70193a33014",
+  "reading": {
+    "en": {
+      "contribution": "The target makes existence and uniqueness explicit for the real formal generating series and the growth root greater than two. It gives a positive exact coefficient and the limit of the normalized sequence along the natural indices.",
+      "credit": "Vaclav Kotesovec recorded the asymptotic scale, growth equation and numerical coefficient on 25 August 2014. Le Duy Phuc conjectured the exact coefficient on 27 November 2026. The entry also credits Ilya Gutkovskiy with an equivalent generating-function identity. The cited Trureturing theorem proves the full limit.",
+      "motivation": "The exact coefficient determines the leading term for the generalized Catalan numbers. Their asymptotic scale is the growth root raised to the index and divided by the index raised to the power three halves.",
+      "statement": "Let $a_n=[z^n]A(z)$ be the generalized Catalan numbers of OEIS A023433, with $A(z)$ the unique real formal power series satisfying\n\n$$\nz^3A(z)^2-(1-z+z^3+z^4)A(z)+1=0.\n$$\n\nLet $d$ be the unique real root greater than $2$ of\n\n$$\nd^5-2d^4+d^3-d^2-2d-1=0.\n$$\n\nProve Le Duy Phuc’s conjecture that\n\n$$\n\\lim_{n\\to\\infty}\\frac{n^{3/2}\\,a_n}{d^n}=\\frac12\\sqrt{\\frac{d^4-2d^3+5d^2+d}{\\pi}}>0.\n$$",
+      "title": "Le Duy Phuc’s conjecture on the exact leading constant of OEIS A023433"
+    },
+    "zh": {
+      "contribution": "目标明确要求实系数形式生成级数及大于二的增长根各自存在且唯一，并给出归一化数列沿自然数下标的极限及其精确正值。",
+      "credit": "Vaclav Kotesovec 于二零一四年八月二十五日记录了渐近尺度、增长方程和常数的数值。Le Duy Phuc 于二零二六年十一月二十七日提出精确常数猜想。条目还将等价的生成函数恒等式署名给 Ilya Gutkovskiy。所引 Trureturing 定理证明了完整极限。",
+      "motivation": "精确常数决定这一广义卡特兰数列的渐近首项。首项的增长尺度是增长根的下标次幂除以下标的二分之三次幂。",
+      "statement": "记 $a_n=[z^n]A(z)$ 为 OEIS A023433 的广义卡特兰数，其中 $A(z)$ 是满足下式的唯一实系数形式幂级数。\n\n$$\nz^3A(z)^2-(1-z+z^3+z^4)A(z)+1=0.\n$$\n\n令 $d$ 为下列方程唯一大于 $2$ 的实根。\n\n$$\nd^5-2d^4+d^3-d^2-2d-1=0.\n$$\n\n证明 Le Duy Phuc 提出的猜想。\n\n$$\n\\lim_{n\\to\\infty}\\frac{n^{3/2}\\,a_n}{d^n}=\\frac12\\sqrt{\\frac{d^4-2d^3+5d^2+d}{\\pi}}>0.\n$$",
+      "title": "OEIS A023433 渐近首项常数的精确值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161939-2183-oeis-a023433-exact-constant",
+  "review_scope": {
+    "boundary_cases": "The sequence starts with index zero and constant coefficient one. The asymptotic ratio uses the positive tail of the natural indices. The selected root is strictly greater than two.",
+    "correspondence": {
+      "conclusion": "Existence and uniqueness specify the two objects used in the source formula. The target gives the same positive prefactor as a limit after normalization by the asymptotic scale.",
+      "correspondence": "The formal variable, power series equation, polynomial, coefficient extraction and real power in the denominator of the asymptotic scale all agree with the original definitions and the Lean target.",
+      "definitions": "The heading and fourth formula define the generating series, the first offset is zero, and the second formula determines the growth parameter by its polynomial and decimal value.",
+      "hypotheses": "The manuscript makes the real coefficient domain explicit and identifies the growth root by a strict lower bound of two. The limit implication requires the generating equation and this root condition.",
+      "reviewer": "site-review-vpmoody2sQS7MlMaefPE_59m-7KbI_zAWjJHNui13iI",
+      "scope": "The conjecture asks for the exact coefficient of one sequence. The other formula entries give the recurrence, the asymptotic setup and the generating relation for that sequence.",
+      "source_statement": "The third formula entry of revision 31 conjectures the exact coefficient in the asymptotic equivalence stated immediately before it."
+    },
+    "dependencies": "The source conjecture depends on the asymptotic equivalence in the preceding formula entry and the sequence definition in the heading and OFFSET. The formal statement uses Mathlib power series and filter limits.",
+    "domains": "The coefficient ring is the reals, the generating function is a formal power series, the growth root is real, and the sequence and limit use natural indices.",
+    "nonvacuity": "The target requires existence and uniqueness of the series and growth root before asserting the limit. Positivity is part of the conclusion and gives a nonzero asymptotic prefactor.",
+    "preparer": "site-publication-832bd86464d10b8dea12ad802aa8a70193a33014",
+    "reviewer": "site-review-vpmoody2sQS7MlMaefPE_59m-7KbI_zAWjJHNui13iI",
+    "source_sha256": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd",
+    "target_digest": "3fbb06c2f391715033fc6702e7b591bf5a635cb3079bfa03ab1c3a902995109d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Le Duy Phuc"
+    ],
+    "locator": "OEIS A023433, revision 31, FORMULA, third entry, dated 27 November 2026. The preceding entry gives the asymptotic scale and its growth polynomial. The sequence heading and OFFSET give the generating equation and starting index.",
+    "path": "README.md",
+    "prior_credit": "Vaclav Kotesovec recorded the asymptotic scale, growth equation and numerical prefactor in OEIS A023433 on 25 August 2014. Le Duy Phuc proposed the exact expression on 27 November 2026. Trureturing proves the full limit in the cited Lean theorem.",
+    "revision": "832bd86464d10b8dea12ad802aa8a70193a33014",
+    "sha256": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd"
+  },
+  "source_digest": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd",
+  "sources": {
+    "README.md": {
+      "sha256": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\ndef OeisA023433.IsGeneratingFunction (A : PowerSeries ℝ) : Prop :=\n  (PowerSeries.X : PowerSeries ℝ) ^ 3 * A ^ 2 -\n    (1 - PowerSeries.X + PowerSeries.X ^ 3 + PowerSeries.X ^ 4) * A + 1 = 0\n\ndef OeisA023433.IsGrowthRoot (d : ℝ) : Prop :=\n  2 < d ∧ d ^ 5 - 2 * d ^ 4 + d ^ 3 - d ^ 2 - 2 * d - 1 = 0\n\nnoncomputable def OeisA023433.LeadingCoefficient (d : ℝ) : ℝ :=\n  Real.sqrt ((d ^ 4 - 2 * d ^ 3 + 5 * d ^ 2 + d) / Real.pi) / 2\n\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℝ, OeisA023433.IsGeneratingFunction A) ∧\n  (∃! d : ℝ, OeisA023433.IsGrowthRoot d) ∧\n  ∀ (A : PowerSeries ℝ) (d : ℝ),\n    OeisA023433.IsGeneratingFunction A → OeisA023433.IsGrowthRoot d →\n      0 < OeisA023433.LeadingCoefficient d ∧\n      Tendsto (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ) * PowerSeries.coeff n A / d ^ n)\n        atTop (𝓝 (OeisA023433.LeadingCoefficient d))\n",
+    "state": "preparing",
+    "target_digest": "3fbb06c2f391715033fc6702e7b591bf5a635cb3079bfa03ab1c3a902995109d"
+  },
+  "target_id": "proposition"
+}
