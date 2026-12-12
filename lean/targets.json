@@ -24,6 +24,30 @@
           "value": "这一精确常数给出了该广义卡特兰数列在 $d^n/n^{3/2}$ 尺度上的渐近首项。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts with index zero and constant coefficient one. The asymptotic ratio uses the positive tail of the natural indices. The selected root is strictly greater than two.",
+        "correspondence": {
+          "conclusion": "Existence and uniqueness specify the two objects used in the source formula. The target gives the same positive prefactor as a limit after normalization by the asymptotic scale.",
+          "correspondence": "The formal variable, power series equation, polynomial, coefficient extraction and real power in the denominator of the asymptotic scale all agree with the original definitions and the Lean target.",
+          "definitions": "The heading and fourth formula define the generating series, the first offset is zero, and the second formula determines the growth parameter by its polynomial and decimal value.",
+          "hypotheses": "The manuscript makes the real coefficient domain explicit and identifies the growth root by a strict lower bound of two. The limit implication requires the generating equation and this root condition.",
+          "reviewer": "site-review-vpmoody2sQS7MlMaefPE_59m-7KbI_zAWjJHNui13iI",
+          "scope": "The conjecture asks for the exact coefficient of one sequence. The other formula entries give the recurrence, the asymptotic setup and the generating relation for that sequence.",
+          "source_statement": "The third formula entry of revision 31 conjectures the exact coefficient in the asymptotic equivalence stated immediately before it."
+        },
+        "dependencies": "The source conjecture depends on the asymptotic equivalence in the preceding formula entry and the sequence definition in the heading and OFFSET. The formal statement uses Mathlib power series and filter limits.",
+        "domains": "The coefficient ring is the reals, the generating function is a formal power series, the growth root is real, and the sequence and limit use natural indices.",
+        "evidence": {
+          "audit_sha256": "720ef140da31241e56efd291143c3ae5fd94a947d0bbebdbbb06462c9053f715",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dfd5660ce2f94a22fb6fd706858cbfced29058785abfd9ce5e6a94fb6b6bfe64"
+        },
+        "nonvacuity": "The target requires existence and uniqueness of the series and growth root before asserting the limit. Positivity is part of the conclusion and gives a nonzero asymptotic prefactor.",
+        "preparer": "site-publication-832bd86464d10b8dea12ad802aa8a70193a33014",
+        "reviewer": "site-review-vpmoody2sQS7MlMaefPE_59m-7KbI_zAWjJHNui13iI",
+        "source_sha256": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd",
+        "target_digest": "3fbb06c2f391715033fc6702e7b591bf5a635cb3079bfa03ab1c3a902995109d"
+      },
       "source": {
         "authors": [
           "Le Duy Phuc"
@@ -34,7 +58,7 @@
         "revision": "832bd86464d10b8dea12ad802aa8a70193a33014",
         "sha256": "c83c1837c04309172d64c15318a75b8de6a0c06631e5418b0b56bda0fd2b21bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3fbb06c2f391715033fc6702e7b591bf5a635cb3079bfa03ab1c3a902995109d"
     }
   }
